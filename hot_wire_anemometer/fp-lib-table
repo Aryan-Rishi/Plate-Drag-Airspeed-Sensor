@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "hotwire") (type "KiCad") (uri "${KIPRJMOD}/hotwire.pretty") (options "") (descr ""))
+)

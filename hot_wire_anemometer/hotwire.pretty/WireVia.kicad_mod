@@ -1,0 +1,28 @@
+(footprint "WireVia"
+	(version 20240108)
+	(generator "pcbnew")
+	(generator_version "8.0")
+	(layer "F.Cu")
+	(descr "Hand-wired via for unplated boards: 0.7 mm hole, 1.9 mm pad. Unlike a KiCad via it gets thermal relief spokes in copper pours, so it can be soldered on the plane side.")
+	(tags "via wire thermal relief unplated")
+	(property "Reference" "WV**"
+		(at 0 -1.7 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects (font (size 0.8 0.8) (thickness 0.12)))
+	)
+	(property "Value" "WireVia"
+		(at 0 1.7 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects (font (size 0.8 0.8) (thickness 0.12)))
+	)
+	(attr through_hole board_only exclude_from_pos_files exclude_from_bom)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 1.9 1.9)
+		(drill 0.7)
+		(layers "*.Cu" "*.Mask")
+		(zone_connect 1)
+	)
+)

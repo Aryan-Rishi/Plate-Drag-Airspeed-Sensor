@@ -1,0 +1,36 @@
+# Report (kept locally, not tracked)
+COMP0219_P1_Team1.pdf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# PlatformIO
+plate_drag/firmware/.pio/
+.vscode/
+
+# Host test build outputs
+plate_drag/tests/test_core
+plate_drag/tests/test_core.exe
+plate_drag/tests/libdragcore.*
+
+# Generated figures and LaTeX numbers (rebuilt by the scripts)
+plate_drag/report_figures/figures/
+plate_drag/report_figures/generated_results.tex
+plate_drag/docs/figures/
+plate_drag/docs/generated_*.tex
+hot_wire_anemometer/measurement/plots/
+
+# KiCad
+*-backups/
+*.kicad_prl
+fp-info-cache
+~*.lck
+_autosave-*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

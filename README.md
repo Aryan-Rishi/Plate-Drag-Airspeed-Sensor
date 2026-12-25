@@ -1,10 +1,58 @@
 # Plate-Drag Airspeed Sensor
 
+Measuring 2–10 m/s airflow from the drag on an 80 mm disc. Built by a three-person team for UCL's COMP0219 *Sensors & Signal Conditioning* module, October–November 2026.
+
+[Project page](https://www.aryanrishi.com/projects/airspeed) · [Technical report (PDF)](https://www.aryanrishi.com/reports/airspeed-sensor.pdf)
+
+<p align="center">
+  <img src="media/contact_based_air_sensor.webp" alt="The sensor: a red 80 mm disc on a load-cell mount above a clear base ring" width="560">
+  <br>
+  <em>The transducer: drag on the disc bends a 1 kg load cell.</em>
+</p>
+
+| **0.233 m/s** | **320 Hz** | **4×** |
+|:---:|:---:|:---:|
+| RMSE across both assessment runs (779 readings) | streamed with no dropped lines (brief: 200 Hz) | lower mean squared error in replay, from an output stage matched to the reference's lag |
+
+## Overview
+
 COMP0219 Stage 1, Team 1. Firmware, calibration, tools and logs for a drag-plate airspeed sensor, plus a constant-temperature hot-wire anemometer built alongside it.
 
 The plate-drag sensor (`plate_drag/`) is the device that was assessed: an 80 mm disc on a 1 kg load cell, read by a NAU7802 ADC on a Nucleo-F411RE. The firmware estimates airspeed with a velocity-domain EKF and streams it at 320 Hz. The hot-wire anemometer (`hot_wire_anemometer/`) was built in parallel for sensor fusion but was not assessed.
 
 The written report (`COMP0219_P1_Team1.pdf`) is not tracked in this repository; `plate_drag/report_figures/make_figures.py` regenerates every figure and number in it from the logs here.
+
+## Highlights
+
+| | |
+|:---:|:---:|
+| <img src="media/cad_assembly.webp" alt="CAD of the plate-drag assembly" width="400"><br>CAD of the plate-drag assembly | <img src="media/cad_assembly_side.webp" alt="Side view of the CAD: disc, load cell and mount" width="400"><br>Side view: disc, load cell and mount |
+| <img src="media/calibration.webp" alt="Measured drag force against reference speed, and the hold error" width="400"><br>Calibration: drag force against reference speed, and the hold error | <img src="media/replay_tuning.webp" alt="Error against output delay and smoothing" width="400"><br>Replay tuning: error against output delay and smoothing |
+| <img src="media/hotwire_pcb.webp" alt="Hot-wire anemometer PCB" width="400"><br>The second sensor: hot-wire anemometer PCB | <img src="media/electronics_on_base.webp" alt="Electronics on the sensor base" width="400"><br>Electronics on the sensor base |
+
+## How it works
+
+The disc sits on a 1 kg bar load cell, read at 320 samples per second by a 24-bit ADC. Drag rises roughly with the square of speed, so a two-term calibration converts force to speed, and an Extended Kalman Filter working in the velocity domain turns noisy force readings into a smooth estimate.
+
+Testing against the tunnel's reference showed three quirks: it reads in whole pascals, it assumes a fixed air density, and it lags the real airflow by about 0.5 s. Because the score was measured against that reference, an output stage was tuned by replaying logged practice runs to delay and smooth the estimate to match it.
+
+## Results
+
+Over the two assessment runs the sensor scored **MSE 0.0545 m²/s² (RMSE 0.233 m/s)** across 779 readings. At the 10 m/s plateaus the RMSE was **0.057 m/s**. Most of the error came from the 8 m/s plateaus, which read about 0.32 m/s high: a steady offset that a two-term drag calibration can't follow.
+
+<p align="center">
+  <img src="media/assessment_runs.webp" alt="Both assessment runs, shaded by flow phase: reference, estimate and error" width="800">
+  <br>
+  <em>Both assessment runs, shaded by flow phase: reference, estimate and error.</em>
+</p>
+
+<p align="center">
+  <img src="media/plateau_zoom.webp" alt="The worst (8 m/s) and best (10 m/s) plateaus up close" width="800">
+  <br>
+  <em>The worst (8 m/s) and best (10 m/s) plateaus up close.</em>
+</p>
+
+**Limitations and next steps.** Calibration rested on two practice runs, because the ground-truth logger was available only a week before assessment. More runs would have bought a mid-range correction table, a load-cell linearity check (only one test weight was used), temperature compensation and a tested fusion with the hot-wire.
 
 ## Repository layout
 
@@ -80,6 +128,9 @@ Power the board up with the fan off and the rig still: it takes its zero from th
 
 ## Bill of materials
 
+<details>
+<summary>Parts for the plate-drag sensor and the hot-wire anemometer</summary>
+
 **Plate-drag sensor (assessed)**
 
 | Item | Qty | Notes |
@@ -110,3 +161,9 @@ Masses are from the CAD volumes and the plate's cutting file (PETG 1.27 g/cm³, 
 | 1206 capacitors, 100 nF | 6 |
 | 2 × 5 IDC header and ribbon cable | 1 |
 | Nichrome wire between two crocodile clips | 1 |
+
+</details>
+
+## Team
+
+Tim Frankel, Edwin Redhead, Aryan Rishi
